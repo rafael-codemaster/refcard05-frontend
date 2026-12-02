@@ -1,5 +1,7 @@
 # React + Vite
 
+RefCard05: Ausgangspunkt ist die BBW-Schulvorlage v1-start. Mit Node 24 lokal `npm ci`, `npm test` und `npm run build` ausführen. Die Anleitung zu Docker Compose, AWS und GitHub-Variablen steht im Backend-Repo unter `refcard05/README.md`.
+
 ## Getting the starting point
 
 **Option A — fresh clone at the starting point**

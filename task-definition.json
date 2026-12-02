@@ -1,22 +1,38 @@
 {
-  "family": "biztrips",
+  "family": "biztrips-frontend",
   "networkMode": "awsvpc",
-  "requiresCompatibilities": ["FARGATE"],
+  "requiresCompatibilities": [
+    "FARGATE"
+  ],
   "cpu": "256",
   "memory": "512",
-  "executionRoleArn": "arn:aws:iam::211125356770:role/LabRole",
+  "executionRoleArn": "arn:aws:iam::__AWS_ACCOUNT_ID__:role/LabRole",
   "containerDefinitions": [
     {
-      "name": "biztrips",
-      "image": "211125356770.dkr.ecr.us-east-1.amazonaws.com/biztrips:latest",
-      "portMappings": [{ "containerPort": 80, "protocol": "tcp" }],
+      "name": "biztrips-frontend",
+      "image": "__AWS_ACCOUNT_ID__.dkr.ecr.__AWS_REGION__.amazonaws.com/biztrips-frontend:latest",
+      "portMappings": [
+        {
+          "containerPort": 80,
+          "protocol": "tcp"
+        }
+      ],
       "essential": true,
+      "healthCheck": {
+        "command": [
+          "CMD-SHELL",
+          "wget -qO /dev/null http://127.0.0.1/ || exit 1"
+        ],
+        "interval": 30,
+        "timeout": 5,
+        "retries": 3,
+        "startPeriod": 90
+      },
       "logConfiguration": {
         "logDriver": "awslogs",
         "options": {
-          "awslogs-group": "/ecs/biztrips",
-          "awslogs-region": "us-east-1",
-          "awslogs-create-group": "true",
+          "awslogs-group": "/ecs/biztrips-frontend",
+          "awslogs-region": "__AWS_REGION__",
           "awslogs-stream-prefix": "ecs"
         }
       }
