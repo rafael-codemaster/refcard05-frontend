@@ -1,7 +1,4 @@
 node_modules
 dist
-build
 .git
-.env
-.env.local
-*.log
+docs
